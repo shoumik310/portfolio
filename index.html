@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoumik — Portfolio</title>
+  <meta name="description" content="Portfolio of Shoumik — software engineer. Projects, experience, education, and certifications." />
+  <link rel="canonical" href="https://shoumik310.github.io/portfolio/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%234f46e5%27%2F%3E%3Ctext%20x%3D%2716%27%20y%3D%2723%27%20font-size%3D%2720%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%3ES%3C%2Ftext%3E%3C%2Fsvg%3E" />
+  <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="Shoumik — Portfolio" />
+  <meta property="og:description" content="Portfolio of Shoumik — software engineer. Projects, experience, education, and certifications." />
+  <meta property="og:url" content="https://shoumik310.github.io/portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Shoumik — Portfolio" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // Apply theme before first paint to avoid flash of wrong theme.
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") {
+          document.documentElement.setAttribute("data-theme", stored);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" data-site="name">Portfolio</a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" aria-pressed="false" type="button">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button id="nav-toggle" class="icon-btn hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <div class="container noscript-note">
+        <p class="empty-state">This portfolio needs JavaScript enabled to load and display its content.</p>
+      </div>
+    </noscript>
+
+    <section id="hero" class="hero">
+      <div class="container">
+        <p class="hero-eyebrow">Hi, I'm</p>
+        <h1 class="hero-name" data-site="name">Shoumik</h1>
+        <p class="hero-tagline" data-site="tagline">Software Engineer</p>
+        <p class="hero-intro" data-site="intro">I build reliable, human-friendly software — from distributed backends to small tools that make everyday work smoother. I care about clean systems, thoughtful UX, and shipping things that last. Currently exploring the space where infrastructure meets great developer experience.</p>
+        <div class="hero-links" id="hero-links"></div>
+        <a href="#projects" class="btn btn-primary">View projects</a>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline" id="experience-list"><div class="loading-state" aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span></div></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="card-grid" id="projects-list"><div class="loading-state" aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div></div>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline" id="education-list"><div class="loading-state" aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span></div></div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Certifications</h2>
+        <div class="card-grid" id="certifications-list"><div class="loading-state" aria-hidden="true"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div></div>
+      </div>
+    </section>
+
+    <section id="interests" class="section">
+      <div class="container">
+        <h2 class="section-title">Interests</h2>
+        <div class="chip-row" id="interests-list"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact">
+        <h2 class="section-title">Contact</h2>
+        <p>Want to get in touch? Reach out any time.</p>
+        <div class="hero-links" id="contact-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="hero-links" id="footer-links"></div>
+      <p class="footer-copy">© <span id="year"></span> <span data-site="name">Shoumik</span></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

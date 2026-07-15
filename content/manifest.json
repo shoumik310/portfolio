@@ -1,0 +1,157 @@
+{
+  "generated": "2026-07-15T10:55:16+00:00",
+  "projects": [
+    {
+      "title": "This Portfolio Site",
+      "date": "2025-06",
+      "tags": "HTML, CSS, JavaScript, Python, Static site",
+      "repo": "https://github.com/shoumik310/portfolio",
+      "summary": "A dependency-free static portfolio built around a markdown file-drop system and a tiny Python build step.",
+      "draft": "false",
+      "id": "this-portfolio",
+      "body": "# This Portfolio Site\n\nThe site you are reading is itself a project. It is built with vanilla HTML, CSS, and JavaScript — no framework, no bundler, no runtime network calls — plus a small stdlib-only Python build script.\n\n## The idea\n\nI wanted adding a project to feel like writing a note, not editing code. So content lives as markdown files with light frontmatter. Drop a file into `content/projects/`, run one command, and it appears on the site.\n\n## How it works\n\n- `tools/build.py` scans the content folders and writes a single `manifest.json`\n- The browser fetches that manifest and renders every section client-side\n- A small hand-written markdown renderer handles the article bodies\n- A GitHub Action rebuilds the manifest automatically on each push\n\n## Features\n\n- Light/dark theme with no flash of the wrong theme on load\n- Reveal-on-scroll animations that fully respect `prefers-reduced-motion`\n- Deterministic gradient thumbnails derived from each item's id\n- Accessible by design: skip links, focus-visible styles, real buttons, sane contrast\n- XSS-safe rendering — frontmatter is injected as text, never HTML\n\n## Why vanilla\n\nConstraints breed clarity. Keeping the toolchain to \"a browser and Python\" made the whole thing easy to understand, easy to host anywhere, and fast for visitors."
+    },
+    {
+      "title": "Skyline Weather",
+      "date": "2025-03",
+      "tags": "React, TypeScript, Vite, API design",
+      "summary": "A fast, offline-friendly weather dashboard with severe-weather alerts and a clean, glanceable layout.",
+      "draft": "false",
+      "id": "weather-app",
+      "body": "# Skyline Weather\n\nSkyline is a progressive web app that turns raw forecast data into a calm, glanceable dashboard. It was built to answer one question quickly: *do I need a jacket in the next three hours?*\n\n## Why I built it\n\nMost weather apps bury the useful signal under ads and clutter. I wanted something that loaded instantly, worked offline after the first visit, and surfaced only what matters for the next 12 hours.\n\n## Features\n\n- Hourly and 7-day forecasts with an accessible, colorblind-safe temperature scale\n- Severe-weather push alerts backed by a small service worker\n- Offline caching so the last-known forecast is always available\n- Saved locations that sync via an encrypted local store\n- Keyboard-navigable and screen-reader tested\n\n## Tech notes\n\nThe frontend is React + TypeScript on Vite. Forecast data is normalized through a thin adapter layer so I can swap providers without touching the UI. The service worker uses a stale-while-revalidate strategy to keep the app snappy while staying fresh.\n\n```ts\nasync function getForecast(lat: number, lon: number) {\n  const cached = await cache.match(key(lat, lon));\n  const live = fetchForecast(lat, lon).then(update);\n  return cached ?? live;\n}\n```\n\n## What I learned\n\nBuilding for offline-first forced me to think about state as something that *degrades gracefully* rather than something that is either present or absent."
+    },
+    {
+      "title": "Churn Signals — an ML experiment",
+      "date": "2025-01",
+      "tags": "Python, scikit-learn, pandas, ML",
+      "summary": "An interpretable churn-prediction study comparing gradient boosting against a simple logistic baseline on subscription data.",
+      "draft": "false",
+      "id": "churn-ml",
+      "body": "# Churn Signals\n\nAn exploratory machine-learning project asking a practical question: can we predict which subscribers are about to cancel, *and* explain why in terms a product team can act on?\n\n## Dataset\n\nA synthetic subscription dataset of ~40k accounts with usage, billing, and support-ticket features. All data is fictional and generated for the experiment.\n\n## Approach\n\n1. Establish a transparent logistic-regression baseline\n2. Train a gradient-boosted model and compare lift\n3. Use SHAP values to check that the model's reasoning is sensible\n4. Translate the top drivers into plain-language retention levers\n\n## Findings\n\n- The boosted model improved recall on at-risk accounts by roughly 18% over the baseline\n- Support-ticket sentiment and a drop in weekly active days were the strongest signals\n- Interpretability mattered more than the last point of accuracy — a model nobody trusts never ships\n\n## Tech\n\nPython, pandas, and scikit-learn, with SHAP for explanations and matplotlib for the write-up figures. The full notebook and a reproducible environment file are in the repo."
+    },
+    {
+      "title": "dotsync — a dotfiles CLI",
+      "date": "2024-11",
+      "tags": "Go, CLI, DevEx, Cobra",
+      "summary": "A single static binary that versions, links, and syncs your dotfiles across machines with zero runtime dependencies.",
+      "draft": "false",
+      "id": "dotfiles-cli",
+      "body": "# dotsync\n\n`dotsync` is a small command-line tool for managing dotfiles across machines. It compiles to a single static binary — drop it on a fresh box and you are one command away from your full environment.\n\n## The problem\n\nEvery new laptop meant an evening of copying configs, fixing symlinks, and remembering which machine had the \"good\" `.vimrc`. Existing managers were either too heavy or required a runtime I did not want to install first.\n\n## Features\n\n- `dotsync link` idempotently symlinks tracked files into place\n- `dotsync push` / `pull` sync through any git remote\n- Per-host overlays so work and personal machines can differ cleanly\n- A dry-run mode that prints exactly what would change\n- Zero dependencies — one binary, no interpreter required\n\n## Usage\n\n```bash\ndotsync init ~/dotfiles\ndotsync link --host laptop\ndotsync push -m \"add tmux config\"\n```\n\n## Design\n\nBuilt in Go with Cobra for the command tree. State lives in a single declarative manifest, so the tool is fully reproducible: given the same manifest and remote, any machine converges to the same layout."
+    },
+    {
+      "title": "TrailMate",
+      "date": "2024-08",
+      "tags": "React Native, Expo, Mobile, Maps",
+      "summary": "A mobile companion for day hikers with offline maps, a trip-safety check-in, and a lightweight trail journal.",
+      "draft": "false",
+      "id": "trailmate-mobile",
+      "body": "# TrailMate\n\nTrailMate is a mobile app for day hikers who wander into places without cell signal. It keeps the essentials — where you are, where the trail goes, and who knows you are out there — working entirely offline.\n\n## Features\n\n- Downloadable offline map tiles per region\n- Breadcrumb tracking that draws your route as you go\n- A \"safety check-in\" that shares an expected return time with a trusted contact\n- A simple trail journal with photos and elevation notes\n- Battery-conscious background location that sips, not gulps\n\n## Building for offline\n\nPhones lie about connectivity constantly, so every feature assumes the network is gone. Map tiles, routes, and journal entries all live in local storage and reconcile when signal returns.\n\n## Stack\n\nReact Native with Expo for fast iteration across iOS and Android. Map rendering uses vector tiles cached on-device; the journal persists to a local database and syncs opportunistically.\n\n## Status\n\nA working prototype used on a handful of real hikes. Next up: elevation profiles and a shared-trip mode for groups."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Certified Kubernetes Administrator (CKA)",
+      "issuer": "The Linux Foundation",
+      "date": "2025-04",
+      "summary": "A hands-on, performance-based certification for administering production Kubernetes clusters.",
+      "draft": "false",
+      "id": "cka",
+      "body": "# Certified Kubernetes Administrator (CKA)\n\nThe CKA is a fully hands-on exam — no multiple choice. You administer real clusters against a timer, which makes it a genuine test of operational skill.\n\n## What it covers\n\n- Cluster installation, upgrades, and etcd backup/restore\n- Workload scheduling, taints, tolerations, and affinity\n- Services, networking, and troubleshooting broken pods\n- RBAC, security contexts, and resource quotas\n\n## Why it mattered\n\nDebugging a wedged cluster under time pressure is a different skill from reading docs. Preparing for the CKA made me far more comfortable operating Kubernetes in production rather than just deploying to it."
+    },
+    {
+      "title": "AWS Certified Solutions Architect – Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2025-02",
+      "summary": "Validates the ability to design resilient, cost-optimized, and secure distributed systems on AWS.",
+      "draft": "false",
+      "id": "aws-saa",
+      "body": "# AWS Certified Solutions Architect – Associate\n\nThis certification covers designing and deploying well-architected systems on AWS across compute, storage, networking, and security.\n\n## What it covers\n\n- Designing resilient, multi-AZ architectures\n- Choosing cost-optimized compute and storage tiers\n- Securing workloads with IAM, VPC design, and encryption\n- High-availability and disaster-recovery patterns\n\n## Why I pursued it\n\nI wanted a rigorous, vendor-verified baseline for the cloud-architecture decisions I was already making, and a shared vocabulary for design reviews with other engineers."
+    },
+    {
+      "title": "Microsoft Certified – Azure Fundamentals (AZ-900)",
+      "issuer": "Microsoft",
+      "date": "2024-09",
+      "summary": "Foundational understanding of cloud concepts and core Azure services, governance, and pricing.",
+      "draft": "false",
+      "id": "azure-fundamentals",
+      "body": "# Azure Fundamentals (AZ-900)\n\nAn entry-level certification covering core cloud concepts and the foundational services of Microsoft Azure.\n\n## What it covers\n\n- Cloud concepts: scaling, availability, and the shared-responsibility model\n- Core Azure services for compute, storage, and networking\n- Identity, governance, and compliance basics\n- Pricing, SLAs, and cost-management tooling\n\n## Takeaway\n\nA useful cross-cloud complement to my AWS work — the fundamentals map cleanly across providers, and knowing both makes multi-cloud tradeoffs concrete rather than abstract."
+    },
+    {
+      "title": "Machine Learning Specialization",
+      "issuer": "Coursera / Stanford Online",
+      "date": "2024-05",
+      "summary": "A three-course specialization covering supervised learning, neural networks, and practical ML best practices.",
+      "draft": "false",
+      "id": "coursera-ml",
+      "body": "# Machine Learning Specialization\n\nA foundational specialization spanning the core of modern applied machine learning, from linear models through neural networks.\n\n## What it covers\n\n- Supervised learning: regression and classification\n- Neural networks and an intuition for backpropagation\n- Unsupervised learning, recommenders, and reinforcement basics\n- Practical advice: bias/variance, error analysis, and building ML systems that ship\n\n## Takeaway\n\nThe most valuable part was not the math but the engineering judgment — how to diagnose an underperforming model and decide what to fix next. That framing shaped my later churn-prediction experiment."
+    },
+    {
+      "title": "CompTIA Security+",
+      "issuer": "CompTIA",
+      "date": "2023-12",
+      "summary": "A vendor-neutral certification covering core cybersecurity concepts, threats, and defensive controls.",
+      "draft": "false",
+      "id": "comptia-security",
+      "body": "# CompTIA Security+\n\nA widely recognized, vendor-neutral security certification covering the practical fundamentals every engineer should know.\n\n## What it covers\n\n- Threats, attacks, and vulnerabilities\n- Cryptography and secure network architecture\n- Identity and access management\n- Risk management, incident response, and governance basics\n\n## Why it matters to me\n\nSecurity is not a separate specialty bolted on at the end — it is a property of good engineering. Security+ gave me the shared language to reason about threat models during ordinary design work."
+    }
+  ],
+  "experience": [
+    {
+      "role": "Senior Software Engineer",
+      "company": "Nimbus Data Co.",
+      "start": "2023-06",
+      "end": "Present",
+      "location": "Remote",
+      "summary": "Lead backend engineer on a real-time data platform, owning ingestion reliability and developer tooling for a team of nine.",
+      "draft": "false",
+      "id": "senior-engineer-nimbus",
+      "body": "- Led the redesign of the ingestion pipeline, cutting p99 latency by 40% while doubling throughput\n- Introduced a service-template and CI scaffold that reduced new-service setup from days to under an hour\n- Mentored four engineers, running weekly design reviews and a rotating on-call learning program\n- Drove adoption of structured logging and tracing, cutting mean time to resolution for incidents roughly in half\n- Partnered with product to define SLOs, turning vague \"it's slow\" reports into measurable, prioritized work"
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Harbor Logistics",
+      "start": "2021-01",
+      "end": "2023-05",
+      "location": "Boston, MA",
+      "summary": "Full-stack engineer on a shipment-tracking platform serving mid-sized carriers, working across the API and web client.",
+      "draft": "false",
+      "id": "engineer-harbor",
+      "body": "- Built a real-time shipment-tracking view used daily by hundreds of dispatchers\n- Migrated a monolithic reporting job to an event-driven pipeline, eliminating nightly failures\n- Added end-to-end test coverage to a legacy checkout flow, reducing production regressions noticeably\n- Collaborated with support to instrument the app, turning recurring tickets into a prioritized reliability backlog\n- Shipped an accessible redesign of the carrier dashboard that improved task-completion times in usability tests"
+    },
+    {
+      "role": "Software Engineering Intern",
+      "company": "BrightLabs",
+      "start": "2020-05",
+      "end": "2020-08",
+      "location": "Austin, TX",
+      "summary": "Summer intern on the internal tools team, building automation that saved the support org meaningful manual effort.",
+      "draft": "false",
+      "id": "intern-brightlabs",
+      "body": "- Built an internal dashboard that consolidated three manual reports into one automated view\n- Wrote a data-validation script that caught malformed records before they reached the warehouse\n- Paired with senior engineers to ship a small feature end-to-end, from ticket to production\n- Presented the internship project to the wider engineering org at the end of the summer"
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.S. in Computer Science",
+      "school": "Metropolitan Institute of Technology",
+      "start": "2020-09",
+      "end": "2022-06",
+      "gpa": "3.9/4.0",
+      "summary": "Graduate study in distributed systems and machine learning, with a thesis on fault-tolerant stream processing.",
+      "draft": "false",
+      "id": "ms-cs",
+      "body": "Graduate work concentrated on large-scale systems and applied machine learning.\n\n## Selected coursework\n\n- Advanced Distributed Systems\n- Cloud Computing and Virtualization\n- Machine Learning at Scale\n- Convex Optimization\n\n## Thesis & activities\n\n- Thesis: *Fault-Tolerant Exactly-Once Semantics in Stream Processing*\n- Research assistant in the systems lab for two years\n- Co-organized a graduate reading group on consensus protocols"
+    },
+    {
+      "degree": "B.S. in Computer Science",
+      "school": "State University",
+      "start": "2016-09",
+      "end": "2020-05",
+      "gpa": "3.8/4.0",
+      "summary": "Concentration in systems and distributed computing, with a minor in mathematics.",
+      "draft": "false",
+      "id": "bs-cs",
+      "body": "Focused on systems, distributed computing, and the theory underpinning them.\n\n## Selected coursework\n\n- Operating Systems\n- Distributed Systems\n- Databases and Query Optimization\n- Algorithms and Complexity\n- Computer Networks\n\n## Honors & activities\n\n- Graduated *magna cum laude*\n- Teaching assistant for the introductory algorithms course\n- President of the campus open-source club"
+    }
+  ]
+}
